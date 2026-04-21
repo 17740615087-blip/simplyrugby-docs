@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simply Rugby — Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0f2340;
+    --rugby:   #1a5aa0;
+    --green:   #0a6e55;
+    --amber:   #b05a05;
+    --red:     #b42828;
+    --light:   #f4f7fb;
+    --border:  #dae0ea;
+    --text:    #1c2b3a;
+    --muted:   #5a6b7c;
+    --white:   #ffffff;
+    --sidebar-w: 260px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--light);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── Sidebar ── */
+  #sidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    background: var(--navy);
+    position: fixed;
+    top: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .sidebar-logo .product {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .sidebar-logo .tagline {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-section {
+    padding: 18px 0 4px;
+  }
+  .nav-section-title {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.35);
+    padding: 0 20px 8px;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 20px;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 400;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .nav-link:hover { color: #fff; background: rgba(255,255,255,0.06); }
+  .nav-link.active {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+    border-left-color: #4a9eed;
+    font-weight: 500;
+  }
+  .nav-icon { font-size: 15px; opacity: 0.8; }
+
+  /* ── Main ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 860px;
+    padding: 48px 52px 80px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 40px 44px;
+    margin-bottom: 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(74,158,237,0.25), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 540px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-meta-item .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+  }
+  .hero-meta-item .val {
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* ── Sections ── */
+  .doc-section {
+    margin-bottom: 52px;
+  }
+  .part-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .part-badge {
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .part-badge.green  { background: var(--green); }
+  .part-badge.amber  { background: var(--amber); }
+
+  .part-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--navy);
+  }
+
+  .subsection {
+    margin-bottom: 36px;
+  }
+  .subsection h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subsection h3 .anchor-id {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  p { line-height: 1.75; margin-bottom: 12px; color: var(--text); }
+
+  /* ── Steps ── */
+  .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .step-num {
+    min-width: 24px; height: 24px;
+    background: var(--rugby);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .steps li .step-text { line-height: 1.6; }
+  .steps li code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--rugby);
+  }
+
+  /* ── Info table ── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  .info-table th {
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    text-align: left;
+  }
+  .info-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  .info-table tr:last-child td { border-bottom: none; }
+  .info-table tr:nth-child(even) td { background: #fafbfd; }
+  .info-table td:first-child { font-weight: 600; white-space: nowrap; color: var(--navy); width: 38%; }
+
+  /* ── Callouts ── */
+  .callout {
+    display: flex;
+    gap: 12px;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    border: 1px solid;
+  }
+  .callout-icon { font-size: 17px; margin-top: 1px; flex-shrink: 0; }
+  .callout.important { background: #fff8e8; border-color: #f0d070; }
+  .callout.tip       { background: #eaf7f1; border-color: #7ed4b2; }
+  .callout.note      { background: #eaf2ff; border-color: #90bef7; }
+  .callout.warning   { background: #fff0f0; border-color: #f7a0a0; }
+
+  /* ── Code block ── */
+  .code-block {
+    background: #111b27;
+    color: #c8d8ec;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 18px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 14px;
+  }
+
+  /* ── Bullet list ── */
+  .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+  .bullet-list li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14px; line-height: 1.6;
+  }
+  .bullet-list li::before {
+    content: '▸';
+    color: var(--rugby);
+    font-size: 11px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── Troubleshooting ── */
+  .trouble-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .trouble-item .problem {
+    font-weight: 600;
+    color: var(--red);
+    font-size: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .trouble-item .solutions { display: flex; flex-direction: column; gap: 6px; }
+  .trouble-item .solutions li {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 13.5px; line-height: 1.6;
+  }
+  .trouble-item .solutions li::before {
+    content: '→';
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── Demo account card ── */
+  .demo-card {
+    background: linear-gradient(135deg, #0f2340 0%, #1a3a5c 100%);
+    color: #fff;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+  }
+  .demo-card h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+  }
+  .demo-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .demo-row .dk { color: rgba(255,255,255,0.5); width: 110px; flex-shrink: 0; font-size: 12px; }
+  .demo-row .dv { font-family: 'JetBrains Mono', monospace; color: #a8d4ff; font-size: 13px; }
+
+  /* ── Toolbar button preview ── */
+  .toolbar-preview {
+    display: flex;
+    gap: 8px;
+    background: #f0f3f7;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tb-btn {
+    padding: 5px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid rgba(0,0,0,0.12);
+    cursor: default;
+  }
+  .tb-btn.help   { background: #e6f1fb; color: #145aa0; }
+  .tb-btn.fb     { background: #e1f5ee; color: #085041; }
+  .tb-btn.online { background: #faeedd; color: #643205; }
+
+  /* ── Screenshot placeholder ── */
+  .screenshot-placeholder {
+    background: #eef2f8;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 24px 20px 60px; }
+  }
+
+  /* ── Scroll highlight ── */
+  :target { scroll-margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<!-- ════ SIDEBAR ════ -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="product">Simply Rugby</div>
+    <div class="tagline">Documentation v1.0</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#overview" class="nav-link"><span class="nav-icon">📋</span>System Info</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Part 1 — Installation</div>
+    <a href="#prerequisites" class="nav-link"><span class="nav-icon">✅</span>1.1 Prerequisites</a>
+    <a href="#mysql" class="nav-link"><span class="nav-icon">🗄️</span>1.2 Install MySQL 8.0</a>
+    <a href="#dotnet" class="nav-link"><span class="nav-icon">⚙️</span>1.3 Install .NET 10</a>
+    <a href="#database" class="nav-link"><span class="nav-icon">🔧</span>1.4 Create Database</a>
+    <a href="#run" class="nav-link"><span class="nav-icon">▶️</span>1.5 Run the App</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Part 2 — User Manual</div>
+    <a href="#demo" class="nav-link"><span class="nav-icon">👤</span>2.1 Demo Account</a>
+    <a href="#login" class="nav-link"><span class="nav-icon">🔑</span>2.2 Login</a>
+    <a href="#register" class="nav-link"><span class="nav-icon">📝</span>2.3 Register</a>
+    <a href="#dashboard" class="nav-link"><span class="nav-icon">🏠</span>2.4 Dashboard</a>
+    <a href="#players" class="nav-link"><span class="nav-icon">🏉</span>2.5 Player Management</a>
+    <a href="#skills" class="nav-link"><span class="nav-icon">📊</span>2.6 Skill Assessment</a>
+    <a href="#training" class="nav-link"><span class="nav-icon">📅</span>2.7 Training Sessions</a>
+    <a href="#profile" class="nav-link"><span class="nav-icon">🙋</span>2.8 My Profile</a>
+    <a href="#help-toolbar" class="nav-link"><span class="nav-icon">💬</span>2.9 Help Toolbar</a>
+    <a href="#troubleshooting" class="nav-link"><span class="nav-icon">🔍</span>2.10 Troubleshooting</a>
+  </div>
+</nav>
+
+<!-- ════ MAIN ════ -->
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero" id="overview">
+    <div class="hero-badge">📖 Official Documentation</div>
+    <h1>Simply Rugby<br>Coach Management System</h1>
+    <p>Installation Guide &amp; User Manual for coaches at all levels. Covers setup, daily use, and troubleshooting.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="label">System</span><span class="val">Simply Rugby v1.0</span></div>
+      <div class="hero-meta-item"><span class="label">Platform</span><span class="val">Windows 10 / 11 (64-bit)</span></div>
+      <div class="hero-meta-item"><span class="label">Database</span><span class="val">MySQL 8.0 (local)</span></div>
+      <div class="hero-meta-item"><span class="label">Runtime</span><span class="val">.NET 10 Desktop Runtime</span></div>
+    </div>
+  </div>
+
+  <!-- ══════ PART 1 ══════ -->
+  <div class="doc-section">
+    <div class="part-header">
+      <span class="part-badge">Part 1</span>
+      <h2>Installation Guide</h2>
+    </div>
+
+    <!-- 1.1 -->
+    <div class="subsection" id="prerequisites">
+      <h3>1.1 Prerequisites</h3>
+      <p>Two pieces of free software must be installed before running Simply Rugby.</p>
+      <table class="info-table">
+        <thead><tr><th>Software</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>MySQL 8.0</td><td>The database engine. Stores all coach, player and session data.</td></tr>
+          <tr><td>.NET 10 Desktop Runtime</td><td>The application framework required to run SimplyRugby.exe.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout important">
+        <span class="callout-icon">⚠️</span>
+        <span><strong>Important:</strong> Both must be installed before launching SimplyRugby.exe.</span>
+      </div>
+    </div>
+
+    <!-- 1.2 -->
+    <div class="subsection" id="mysql">
+      <h3>1.2 Install MySQL 8.0</h3>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Go to: <a href="https://dev.mysql.com/downloads/installer/" target="_blank">https://dev.mysql.com/downloads/installer/</a></span></li>
+        <li><span class="step-num">2</span><span class="step-text">Download the larger MSI Installer (~460 MB).</span></li>
+        <li><span class="step-num">3</span><span class="step-text">Click <strong>"No thanks, just start my download"</strong> to skip account registration.</span></li>
+        <li><span class="step-num">4</span><span class="step-text">Run the installer, select <strong>Developer Default</strong>, click Next then Execute.</span></li>
+        <li>
+          <span class="step-num">5</span>
+          <span class="step-text">
+            On the <strong>Accounts and Roles</strong> screen, enter this root password: <code>050901</code>
+            <div style="margin-top:8px;">
+              <div class="callout important" style="margin-bottom:0">
+                <span class="callout-icon">⚠️</span>
+                <span><strong>Important:</strong> Simply Rugby uses this password to connect. If you enter a different password, open <code>DataAccess/DatabaseHelper.cs</code>, find the line <code>Pwd=050901;</code> and change it to match your password, then rebuild the project.</span>
+              </div>
+            </div>
+          </span>
+        </li>
+        <li><span class="step-num">6</span><span class="step-text">Click Next through the remaining screens, Execute, then Finish.</span></li>
+      </ol>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <span><strong>Tip:</strong> A MySQL icon in the system tray confirms the service is running.</span>
+      </div>
+    </div>
+
+    <!-- 1.3 -->
+    <div class="subsection" id="dotnet">
+      <h3>1.3 Install .NET 10 Desktop Runtime</h3>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Go to: <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">https://dotnet.microsoft.com/download/dotnet/10.0</a></span></li>
+        <li><span class="step-num">2</span><span class="step-text">Under <strong>".NET Desktop Runtime"</strong>, click the x64 Windows download.</span></li>
+        <li><span class="step-num">3</span><span class="step-text">Run the installer and follow the on-screen instructions.</span></li>
+      </ol>
+    </div>
+
+    <!-- 1.4 -->
+    <div class="subsection" id="database">
+      <h3>1.4 Create the Database</h3>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Open <strong>MySQL Workbench</strong> from the Start menu.</span></li>
+        <li><span class="step-num">2</span><span class="step-text">Double-click <strong>Local instance MySQL80</strong> and enter password <code>050901</code>.</span></li>
+        <li><span class="step-num">3</span><span class="step-text">Click <strong>File → Open SQL Script</strong> and select <code>SimplyRugby_MySQL_Schema.sql</code>.</span></li>
+        <li><span class="step-num">4</span><span class="step-text">Press <code>Ctrl + Shift + Enter</code> to run the script.</span></li>
+        <li><span class="step-num">5</span><span class="step-text">The Output panel should show: <code>simply_rugby_db created successfully</code></span></li>
+        <li><span class="step-num">6</span><span class="step-text">Refresh the Schemas panel to confirm <code>simply_rugby_db</code> appears.</span></li>
+      </ol>
+      <div class="callout note">
+        <span class="callout-icon">ℹ️</span>
+        <span><strong>Note:</strong> The script also inserts a demo coach account and five demo players.</span>
+      </div>
+    </div>
+
+    <!-- 1.5 -->
+    <div class="subsection" id="run">
+      <h3>1.5 Run Simply Rugby</h3>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Double-click <strong>SimplyRugby.exe</strong>.</span></li>
+        <li><span class="step-num">2</span><span class="step-text">If MySQL is running and the password is correct, the Login screen appears.</span></li>
+      </ol>
+      <p style="font-weight:600; margin-bottom:8px;">If the application cannot connect:</p>
+      <ul class="bullet-list">
+        <li>Open Task Manager → Services → find <code>MySQL80</code> → confirm status is <strong>Running</strong>.</li>
+        <li>Check that <code>Pwd=</code> in <code>DatabaseHelper.cs</code> matches your MySQL root password.</li>
+        <li>Check that <code>simply_rugby_db</code> appears in the Workbench Schemas panel.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════ PART 2 ══════ -->
+  <div class="doc-section">
+    <div class="part-header">
+      <span class="part-badge green">Part 2</span>
+      <h2>User Manual</h2>
+    </div>
+
+    <!-- 2.1 -->
+    <div class="subsection" id="demo">
+      <h3>2.1 Demo Account</h3>
+      <div class="demo-card">
+        <h4>Pre-loaded demo credentials</h4>
+        <div class="demo-row"><span class="dk">Email</span><span class="dv">j.smith@simplyrugby.co.uk</span></div>
+        <div class="demo-row"><span class="dk">Password</span><span class="dv">password</span></div>
+        <div class="demo-row"><span class="dk">Squad</span><span class="dv">U12 Bears</span></div>
+        <div class="demo-row"><span class="dk">Demo players</span><span class="dv">Liam Fraser, Callum Reid, Finn MacLeod, Ross Campbell, Ewan Stewart</span></div>
+      </div>
+    </div>
+
+    <!-- 2.2 -->
+    <div class="subsection" id="login">
+      <h3>2.2 Login</h3>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Enter your <strong>email address</strong> and <strong>password</strong>.</span></li>
+        <li><span class="step-num">2</span><span class="step-text">Click <strong>Log in</strong> or press <strong>Enter</strong>.</span></li>
+        <li><span class="step-num">3</span><span class="step-text">The Dashboard opens on success.</span></li>
+      </ol>
+      <p>To create a new account: click <strong>"No account yet? Register as a new coach"</strong>.</p>
+    </div>
+
+    <!-- 2.3 -->
+    <div class="subsection" id="register">
+      <h3>2.3 Register a New Account</h3>
+      <p>Fill in <strong>First name</strong>, <strong>Last name</strong>, <strong>Email</strong>, <strong>Password</strong> (minimum 6 characters), and <strong>Confirm password</strong>. Phone, qualifications, and squad name are optional. Click <strong>Create account</strong>.</p>
+      <div class="callout important">
+        <span class="callout-icon">⚠️</span>
+        <span><strong>Important:</strong> Your email address is your permanent login identifier and cannot be changed after registration.</span>
+      </div>
+    </div>
+
+    <!-- 2.4 -->
+    <div class="subsection" id="dashboard">
+      <h3>2.4 Dashboard</h3>
+      <table class="info-table">
+        <thead><tr><th>Element</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Total players</td><td>Number of players in your squad.</td></tr>
+          <tr><td>Skill assessments this month</td><td>Assessments recorded this calendar month.</td></tr>
+          <tr><td>Upcoming sessions</td><td>Sessions scheduled for today or later.</td></tr>
+          <tr><td>Player Management (blue)</td><td>Opens player CRUD screen.</td></tr>
+          <tr><td>Skill Assessment (green)</td><td>Opens skill scoring screen.</td></tr>
+          <tr><td>Training Sessions (amber)</td><td>Opens session management screen.</td></tr>
+          <tr><td>My Profile / Change Password</td><td>Opens profile and password screen.</td></tr>
+          <tr><td>Help toolbar (bottom)</td><td>Three buttons: Help (offline), Feedback, Online Help.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2.5 -->
+    <div class="subsection" id="players">
+      <h3>2.5 Player Management</h3>
+      <p style="font-weight:600;">Add a player:</p>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Click <strong>+ New Player</strong>. The right panel clears.</span></li>
+        <li><span class="step-num">2</span><span class="step-text">Fill in <strong>First name</strong>, <strong>Last name</strong>, and <strong>Date of birth</strong> (required).</span></li>
+        <li><span class="step-num">3</span><span class="step-text">Optionally fill Position, Email, Phone, Guardian details, Medical notes.</span></li>
+        <li><span class="step-num">4</span><span class="step-text">Click <strong>Save</strong> (green).</span></li>
+      </ol>
+      <p style="font-weight:600;">Edit a player:</p>
+      <p>Click a row in the left list. The detail panel loads. Change any field and click <strong>Save</strong>.</p>
+      <p style="font-weight:600;">Search:</p>
+      <p>Type in the search box. The list filters in real time. Clear the box to show all players.</p>
+      <p style="font-weight:600;">Delete a player:</p>
+      <p>Select a player, click <strong>Delete</strong> (red), confirm <strong>Yes</strong>.</p>
+      <div class="callout warning">
+        <span class="callout-icon">🚨</span>
+        <span><strong>Important:</strong> Deletion is permanent. All skill records for that player are also deleted.</span>
+      </div>
+    </div>
+
+    <!-- 2.6 -->
+    <div class="subsection" id="skills">
+      <h3>2.6 Skill Assessment</h3>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Select a player from the drop-down. Their history loads on the left.</span></li>
+        <li><span class="step-num">2</span><span class="step-text">Choose a skill from the <strong>Skill</strong> drop-down on the right.</span></li>
+        <li><span class="step-num">3</span><span class="step-text">Drag the slider to set the score: <strong>1</strong> = Beginner · <strong>2</strong> = Developing · <strong>3</strong> = Competent · <strong>4</strong> = Proficient · <strong>5</strong> = Excellent. The label updates immediately.</span></li>
+        <li><span class="step-num">4</span><span class="step-text">Optionally type coach notes.</span></li>
+        <li><span class="step-num">5</span><span class="step-text">Click <strong>Save assessment</strong> (green). The new row appears at the top of the history grid.</span></li>
+      </ol>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <span><strong>Tip:</strong> Type a custom skill name directly into the Skill box if the one you need is not in the list.</span>
+      </div>
+    </div>
+
+    <!-- 2.7 -->
+    <div class="subsection" id="training">
+      <h3>2.7 Training Sessions</h3>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Click <strong>+ New Session</strong>. The right panel clears.</span></li>
+        <li><span class="step-num">2</span><span class="step-text">Set the date, enter the <strong>location</strong> (required), adjust duration, add objectives.</span></li>
+        <li><span class="step-num">3</span><span class="step-text">Tick the players who attended in the <strong>Attendance</strong> list.</span></li>
+        <li><span class="step-num">4</span><span class="step-text">Click <strong>Save session</strong>.</span></li>
+      </ol>
+      <p>To edit: click a session in the left list, change any field or attendance ticks, click <strong>Save session</strong>.</p>
+      <div class="callout warning">
+        <span class="callout-icon">🚨</span>
+        <span><strong>Important:</strong> Deleting a session also permanently removes all its attendance records.</span>
+      </div>
+    </div>
+
+    <!-- 2.8 -->
+    <div class="subsection" id="profile">
+      <h3>2.8 My Profile</h3>
+      <p style="font-weight:600;">Edit profile details:</p>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Update name, phone, qualifications, or squad name.</span></li>
+        <li><span class="step-num">2</span><span class="step-text">Click <strong>Save profile</strong> (blue). The Dashboard header updates immediately.</span></li>
+      </ol>
+      <div class="callout note">
+        <span class="callout-icon">ℹ️</span>
+        <span><strong>Note:</strong> Email address is displayed but cannot be changed — it is your permanent login identifier.</span>
+      </div>
+      <p style="font-weight:600; margin-top:14px;">Change password:</p>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span class="step-text">Enter your <strong>current password</strong>.</span></li>
+        <li><span class="step-num">2</span><span class="step-text">Enter a <strong>new password</strong> (minimum 6 characters) and confirm it.</span></li>
+        <li><span class="step-num">3</span><span class="step-text">Click <strong>Change password</strong> (green). The change takes effect immediately.</span></li>
+      </ol>
+    </div>
+
+    <!-- 2.9 -->
+    <div class="subsection" id="help-toolbar">
+      <h3>2.9 Help Toolbar</h3>
+      <p>Every screen has a toolbar at the bottom with three buttons:</p>
+      <div class="toolbar-preview">
+        <span class="tb-btn help">Help</span>
+        <span class="tb-btn fb">Feedback</span>
+        <span class="tb-btn online">Online Help</span>
+      </div>
+      <table class="info-table">
+        <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Help</td><td>Opens the offline user manual. No internet required.</td></tr>
+          <tr><td>Feedback</td><td>Shows the support email address: <code>17740615087@163.com</code>. Click to open mail client or copy to clipboard.</td></tr>
+          <tr><td>Online Help</td><td>Opens this online documentation in the default browser. Requires internet. The page is publicly accessible — no login needed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2.10 -->
+    <div class="subsection" id="troubleshooting">
+      <h3>2.10 Troubleshooting</h3>
+
+      <div class="trouble-item">
+        <div class="problem">⚠️ "Cannot connect to database" at startup</div>
+        <ul class="solutions">
+          <li>Task Manager → Services → MySQL80 → confirm status is <strong>Running</strong>.</li>
+          <li>Check that <code>Pwd=</code> in <code>DatabaseHelper.cs</code> matches your MySQL root password.</li>
+          <li>Check that <code>simply_rugby_db</code> exists in Workbench Schemas panel.</li>
+        </ul>
+      </div>
+
+      <div class="trouble-item">
+        <div class="problem">⚠️ "No account found" at login</div>
+        <ul class="solutions">
+          <li>Check for typos in the email address.</li>
+          <li>Use the Register link if you have not yet created an account.</li>
+        </ul>
+      </div>
+
+      <div class="trouble-item">
+        <div class="problem">⚠️ Skill not in the drop-down</div>
+        <ul class="solutions">
+          <li>Type the skill name directly into the Skill box and save. It will appear for all coaches from that point on.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Highlight active nav link on scroll
+  const links = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('[id]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
